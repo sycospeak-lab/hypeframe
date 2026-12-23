@@ -48,7 +48,7 @@ for i,(a,b,t) in enumerate(S):
     d = dur(w); k = max(1, d/(b-a)); print(f'{a:5.1f}s  {d:.2f}s / {b-a:.1f}s  x{k:.2f}  {t}')
     inp += ['-i', w]; fl.append(f'[{i}]atempo={k:.4f},adelay={int(a*1000)}:all=1[a{i}]')
 n = len(S)
-f = ';'.join(fl)+';'+''.join(f'[a{i}]' for i in range(n))+f'amix={n}:normalize=0,apad=whole_dur=95,loudnorm=I=-16:TP=-1.5,aresample=44100,asplit[v][k];[{n}]volume=0.55[m];[m][k]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[md];[v]aformat=channel_layouts=stereo[vs];[vs][md]amix=2:normalize=0,alimiter=limit=0.89,atrim=0:95[o]'
+f = ';'.join(fl)+';'+''.join(f'[a{i}]' for i in range(n))+f'amix={n}:normalize=0,apad=whole_dur=98,loudnorm=I=-16:TP=-1.5,aresample=44100,asplit[v][k];[{n}]volume=0.55[m];[m][k]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[md];[v]aformat=channel_layouts=stereo[vs];[vs][md]amix=2:normalize=0,alimiter=limit=0.89,atrim=0:98[o]'
 sp.run(['ffmpeg','-y','-loglevel','error',*inp,'-i',f'{D}/muzik.wav','-filter_complex',f,'-map','[o]',f'{O}/mix.wav'],check=True)
 for v in ('video','video-9x16'):
     sp.run(['ffmpeg','-y','-loglevel','error','-i',f'{D}/{v}.mp4','-i',f'{O}/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',f'{D}/{v}-{N}.mp4'],check=True)

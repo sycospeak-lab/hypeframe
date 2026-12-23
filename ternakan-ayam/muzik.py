@@ -1,6 +1,6 @@
 # Muzik latar ringkas (disintesis, bebas hak cipta) -> muzik.wav
 import numpy as np, wave, os
-SR=44100; D=95; n=SR*D; o=np.zeros((n+SR*4,2)); rng=np.random.default_rng(4)
+SR=44100; D=98; n=SR*D; o=np.zeros((n+SR*4,2)); rng=np.random.default_rng(4)
 f=lambda m:440*2**((m-69)/12)
 def add(t,m,v,d,kind,pan=.5):
     x=np.arange(int(d*SR))/SR; w=2*np.pi*f(m)*x
@@ -10,7 +10,7 @@ def add(t,m,v,d,kind,pan=.5):
     s*=np.minimum(1,x/.004)*v; i=int(t*SR); o[i:i+len(s),0]+=s*(1-pan); o[i:i+len(s),1]+=s*pan
 B=60/96; bar=4*B; prog=[(48,[60,64,67]),(43,[59,62,67]),(45,[60,64,69]),(41,[60,65,69])]
 for b in range(int(D/bar)):
-    t=b*bar; r,ch=prog[b%4]; full=2<=b<36
+    t=b*bar; r,ch=prog[b%4]; full=2<=b<37
     for m in ch: add(t,m,.035,bar+.5,'pad')
     add(t,r,.2,1.6,'bass'); 
     if full: add(t+2.5*B,r,.13,1,'bass')

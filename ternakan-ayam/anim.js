@@ -2,18 +2,30 @@
 // ---- PARAMETER: tukar angka di sini ----
 const P={lebar:40,panjang:400,luas:'16,000',ekor:20000,hari:35,kg28:'1.50',kg35:'2.14',tan:40,fcr:'1.55',pusingan:'5–6'};
 const HOOK=5; // saat hook pembuka
-const START=[0,...[0,6,20,32,40,48,58,70,78,86].map(x=>x+HOOK)], END=90+HOOK;
+const START=[0,...[0,6,20,32,40,48,58,70,78,86].map(x=>x+HOOK)], END=93+HOOK;
 const TITLE=['','','Tapak & perimeter','Bina reban','Persediaan','Anak ayam sampai','Brooding','Membesar','Pemantauan','Harvest',''];
 // [mula, tamat, teks]
-const CAP=[[0.6,5.7,`Semuanya mula dengan tanah kosong macam ni.`],
-[6.6,11,`Mula-mula, settle dulu kebenaran merancang.`],[11,15.4,`Lepas tu, ukur tapak, pagar keliling.`],[15.4,19.7,`Pintu masuk kena jaga. Penyakit boleh masuk ikut sini.`],
-[20.6,26,`Reban jenis tertutup, ${P.lebar} × ${P.panjang} kaki.`],[26,31.7,`Cukup semua: pad penyejuk, kipas, air, makanan.`],
-[32.6,35.8,`Sebelum ayam masuk, cuci bagi bersih.`],[35.8,39.7,`Tabur sekam, susun tempat makan dan minum.`],
-[40.6,47.7,`Haa, dah sampai pun!`],
-[48.6,53,`Minggu pertama ni, kena jaga betul-betul.`],[53,57.7,`Haba, air, makanan. Semua kena cukup.`],
-[58.6,64,`Hari ke hari, nampak je dia membesar.`],[64,69.7,`Masuk hari ke-${P.hari}, dah 2 kilo lebih seekor.`],
-[70.6,74,`Jangan lepas tangan. Tengok ayam hari-hari.`],[74,77.7,`Ada masalah kecil, selesaikan cepat-cepat.`],
-[78.6,82,`Dah cukup umur. Jom harvest!`],[82,85.7,`Satu pusingan, boleh dapat ${P.tan} tan lebih.`]].map(([a,b,s])=>[a+HOOK,b+HOOK,s]);
+const CAP=[
+[0.6,5.7,`Semuanya bermula dengan tanah kosong macam ni.`],
+[6.3,10.7,`Mula-mula, settle dulu kebenaran merancang.`],
+[10.8,14.7,`Lepas tu, ukur tapak, pagar keliling.`],
+[14.8,17.95,`Pintu masuk ni kena jaga. Penyakit boleh masuk ikut sini.`],
+[17.95,19.8,`Jadi, kena setup biosekuriti.`],
+[20.4,26,`Reban kita jenis tertutup, ${P.lebar} × ${P.panjang} kaki.`],
+[26.1,31.7,`Dah cukup semua: pad penyejuk, kipas, air, makanan.`],
+[32.4,35.3,`Sebelum ayam masuk, cuci bagi bersih.`],
+[35.4,39.7,`Tabur sekam, susun tempat makan dan minum.`],
+[40.5,43.4,`Dah sampai pun!`],
+[43.6,47.7,`${num(P.ekor)} ekor anak ayam.`],
+[48.2,52.8,`Minggu pertama ni, kena jaga betul-betul.`],
+[52.9,57.7,`Haba, air, makanan. Semua kena cukup.`],
+[58.5,64.8,`Hari ke hari, nampak dia membesar.`],
+[65.1,69.8,`Masuk hari ke-${P.hari}, dah 2 kilo lebih seekor.`],
+[70.3,73.8,`Jangan lepas tangan. Tengok ayam hari-hari.`],
+[73.9,77.7,`Ada masalah kecil, selesaikan cepat-cepat.`],
+[78.3,82,`Dah cukup umur. Jom tangkap, jual!`],
+[82.1,85.7,`Satu pusingan, boleh dapat ${P.tan} tan lebih.`],
+].map(([a,b,s])=>[a+HOOK,b+HOOK,s]);
 
 const cv=document.getElementById('c'),g=cv.getContext('2d'),V=/v$/.test(location.hash),W=V?1080:1920,H=V?1920:1080; // #v = menegak 9:16
 cv.width=W;cv.height=H;
@@ -31,7 +43,7 @@ const Poly=(pts,c)=>{g.fillStyle=c;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(.
 const T=(s,x,y,sz,c=INK,al='center',w=700)=>{g.font=`${w} ${sz}px "Inter Display",Inter,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillStyle=c;g.fillText(s,x,y)};
 const at=(x,y,s,f,rot=0)=>{if(s<=0)return;g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);f();g.restore()};
 const fade=(a,f)=>{if(a<=0)return;g.save();g.globalAlpha*=cl(a);f();g.restore()};
-const num=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,',');
+function num(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,',')}
 const chip=(s,x,y,k,bg=INK,fg=CREAM,sz=36)=>at(x,y,k,()=>{g.font=`700 ${sz}px "Inter Display"`;const w=g.measureText(s).width+sz*1.4;R(-w/2,-sz*.9,w,sz*1.8,bg,sz*.9);T(s,0,2,sz,fg)});
 const card=(x,y,k,big,small,w=360)=>at(x,y,k,()=>{R(-w/2+6,-84,w,184,'#0002',26);R(-w/2,-92,w,184,CREAM,26);T(big,0,-20,68,INK,'center',800);T(small,0,46,30,'#5c6d63','center',600)});
 

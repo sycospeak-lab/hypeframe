@@ -3,7 +3,7 @@
 // PART=0 node render.js     -> render semula satu bahagian sahaja (0-3, setiap satu ~24s)
 // node render.js still 3 9  -> gambar pada saat 3 dan 9 ke folder $OUT
 const{chromium}=require('playwright'),{spawn,execFileSync}=require('child_process'),fs=require('fs'),path=require('path');
-const FPS=30,N=95*FPS,J=4,out=process.env.OUT||path.join(__dirname,'out');fs.mkdirSync(out,{recursive:true});
+const FPS=30,N=98*FPS,J=4,out=process.env.OUT||path.join(__dirname,'out');fs.mkdirSync(out,{recursive:true});
 (async()=>{const b=await chromium.launch(),open=async()=>{const p=await b.newPage();p.on('pageerror',e=>{console.error(e);process.exit(1)});await p.goto('file://'+__dirname+'/index.html#render'+(process.env.VERT?'-v':''));return p};
 const shot=(p,t)=>p.evaluate(t=>{render(t);return document.getElementById('c').toDataURL('image/jpeg',.94).split(',')[1]},t).then(s=>Buffer.from(s,'base64'));
 if(process.argv[2]=='still'){const p=await open();for(const t of process.argv.slice(3))fs.writeFileSync(`${out}/s${t.padStart(5,'0')}.jpg`,await shot(p,+t));return b.close()}
