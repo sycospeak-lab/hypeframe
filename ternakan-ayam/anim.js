@@ -2,7 +2,7 @@
 // ---- PARAMETER: tukar angka di sini ----
 const P={lebar:40,panjang:400,luas:'16,000',ekor:20000,hari:35,kg28:'1.50',kg35:'2.14',tan:40,fcr:'1.55',pusingan:'5–6'};
 const HOOK=5; // saat hook pembuka
-const START=[0,...[0,6,20,32,40,48,58,70,78,86].map(x=>x+HOOK)], END=93+HOOK;
+const START=[0,...[0,6,20,32,40,48,58,70,78,86].map(x=>x+HOOK)];let END=93+HOOK;
 const TITLE=['','','Tapak & perimeter','Bina reban','Persediaan','Anak ayam sampai','Brooding','Membesar','Pemantauan','Harvest',''];
 // [mula, tamat, teks]
 const CAP=[
