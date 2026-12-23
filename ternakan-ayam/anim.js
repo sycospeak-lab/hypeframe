@@ -5,15 +5,15 @@ const HOOK=5; // saat hook pembuka
 const START=[0,...[0,6,20,32,40,48,58,70,78,86].map(x=>x+HOOK)], END=90+HOOK;
 const TITLE=['','','Tapak & perimeter','Bina reban','Persediaan','Anak ayam sampai','Brooding','Membesar','Pemantauan','Harvest',''];
 // [mula, tamat, teks]
-const CAP=[[0.6,5.7,'Semuanya bermula dengan sebidang tanah.'],
-[6.6,11,'Langkah pertama: dapatkan kebenaran merancang.'],[11,15.4,'Kita ukur tapak, kita pagar sempadan.'],[15.4,19.7,'Keselamatan ladang bermula di pintu masuk.'],
-[20.6,26,`Reban sistem tertutup, ${P.lebar} × ${P.panjang} kaki.`],[26,31.7,'Pad penyejuk, kipas, air dan silo makanan.'],
-[32.6,35.8,'Reban mesti bersih dan kering.'],[35.8,39.7,'Tabur sekam, susun bekas makan dan minum.'],
-[40.6,47.7,'Hari pertama. Penghuni baru dah sampai.'],
-[48.6,53,'Minggu pertama paling kritikal.'],[53,57.7,'Haba, air dan makanan mesti cukup.'],
-[58.6,64,'Hari demi hari, berat bertambah.'],[64,69.7,`Hari ke-${P.hari}: lebih kurang ${P.kg35} kg seekor.`],
-[70.6,74,'Pantau ayam setiap hari.'],[74,77.7,'Masalah kecil, jangan tunggu jadi besar.'],
-[78.6,82,`Hari ke-${P.hari}. Masa untuk tuai hasil.`],[82,85.7,`Lebih ${P.tan} tan ayam hidup dalam satu pusingan.`]].map(([a,b,s])=>[a+HOOK,b+HOOK,s]);
+const CAP=[[0.6,5.7,`Semuanya mula dengan tanah kosong macam ni.`],
+[6.6,11,`Mula-mula, settle dulu kebenaran merancang.`],[11,15.4,`Lepas tu, ukur tapak, pagar keliling.`],[15.4,19.7,`Pintu masuk kena jaga. Penyakit boleh masuk ikut sini.`],
+[20.6,26,`Reban jenis tertutup, ${P.lebar} × ${P.panjang} kaki.`],[26,31.7,`Cukup semua: pad penyejuk, kipas, air, makanan.`],
+[32.6,35.8,`Sebelum ayam masuk, cuci bagi bersih.`],[35.8,39.7,`Tabur sekam, susun tempat makan dan minum.`],
+[40.6,47.7,`Haa, dah sampai pun!`],
+[48.6,53,`Minggu pertama ni, kena jaga betul-betul.`],[53,57.7,`Haba, air, makanan. Semua kena cukup.`],
+[58.6,64,`Hari ke hari, nampak je dia membesar.`],[64,69.7,`Masuk hari ke-${P.hari}, dah 2 kilo lebih seekor.`],
+[70.6,74,`Jangan lepas tangan. Tengok ayam hari-hari.`],[74,77.7,`Ada masalah kecil, selesaikan cepat-cepat.`],
+[78.6,82,`Dah cukup umur. Jom harvest!`],[82,85.7,`Satu pusingan, boleh dapat ${P.tan} tan lebih.`]].map(([a,b,s])=>[a+HOOK,b+HOOK,s]);
 
 const cv=document.getElementById('c'),g=cv.getContext('2d'),V=/v$/.test(location.hash),W=V?1080:1920,H=V?1920:1080; // #v = menegak 9:16
 cv.width=W;cv.height=H;
