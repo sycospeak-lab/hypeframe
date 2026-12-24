@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hypeframe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>hypeframe</h1>
+  <label class="field">Format
+    <select id="format">
+      <option value="1080x1920">Story / Reel 9:16</option>
+      <option value="1080x1350">Post 4:5</option>
+      <option value="1080x1080">Square 1:1</option>
+      <option value="1920x1080">Wide 16:9</option>
+    </select>
+  </label>
+  <button id="export" class="primary" disabled>Export video</button>
+</header>
+
+<main>
+  <section class="stage" aria-label="Preview">
+    <div class="screen">
+      <canvas id="canvas" width="1080" height="1920"></canvas>
+      <label class="drop" id="empty" for="files">
+        <strong>Add your clips</strong>
+        <span>Drop videos and photos here, or tap to choose</span>
+      </label>
+    </div>
+    <div class="transport">
+      <button id="play" disabled>Play</button>
+      <input id="seek" type="range" min="0" max="0" step="0.01" value="0" aria-label="Position" disabled>
+      <output id="time">0:00 / 0:00</output>
+    </div>
+  </section>
+
+  <aside>
+    <section id="clipPanel" hidden>
+      <h2 id="clipName">Clip</h2>
+      <div id="trim">
+        <label class="field">Start <output id="inOut"></output><input id="in" type="range" min="0" step="0.05"></label>
+        <label class="field">End <output id="outOut"></output><input id="out" type="range" min="0" step="0.05"></label>
+        <label class="field">Clip sound<input id="volume" type="range" min="0" max="1" step="0.05"></label>
+      </div>
+      <label class="field" id="stillField">Seconds on screen<input id="still" type="number" min="0.5" max="30" step="0.5"></label>
+      <label class="field">Text<textarea id="text" rows="2" maxlength="160" placeholder="Say something"></textarea></label>
+      <div class="pair">
+        <label class="field">Text position
+          <select id="pos"><option value="top">Top</option><option value="middle">Middle</option><option value="bottom">Bottom</option></select>
+        </label>
+        <label class="field">Framing
+          <select id="fit"><option value="cover">Fill frame</option><option value="contain">Show all</option></select>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="left">Move earlier</button><button id="right">Move later</button>
+        <button id="split">Split here</button><button id="remove">Remove</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Style</h2>
+      <div id="templates" class="templates" role="group" aria-label="Template"></div>
+      <div class="pair">
+        <label class="field">Transition
+          <select id="transition"><option value="fade">Crossfade</option><option value="slide">Slide</option><option value="zoom">Zoom</option><option value="flash">Flash</option><option value="cut">Cut</option></select>
+        </label>
+        <label class="field">Color
+          <select id="grade"><option value="none">Original</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="faded">Faded</option><option value="mono">Black and white</option></select>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Music</h2>
+      <div class="actions"><label class="button" for="musicFile">Choose a track</label><button id="musicClear" hidden>Remove track</button></div>
+      <p id="musicName">No track added</p>
+      <label class="field">Music volume<input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+    </section>
+  </aside>
+</main>
+
+<section class="timeline" aria-label="Clips">
+  <div id="strip"></div>
+  <label class="button" for="files">Add clips</label>
+</section>
+
+<input id="files" class="hidden" type="file" accept="video/*,image/*" multiple>
+<input id="musicFile" class="hidden" type="file" accept="audio/*">
+<div id="toast" role="status" hidden></div>
+
+<dialog id="dialog">
+  <div id="working">
+    <h2>Exporting</h2>
+    <p>This takes as long as the video lasts. Keep this tab open and in front.</p>
+    <progress id="progress" max="1" value="0"></progress>
+    <button id="cancel">Cancel export</button>
+  </div>
+  <div id="done" hidden>
+    <h2>Your video is ready</h2>
+    <video id="result" controls playsinline></video>
+    <p id="resultInfo"></p>
+    <div class="actions">
+      <a id="download" class="button primary">Download</a>
+      <button id="share" hidden>Share to another app</button>
+      <button id="close">Back to editing</button>
+    </div>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
