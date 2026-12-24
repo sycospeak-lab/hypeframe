@@ -16,12 +16,13 @@ for s in json.load(open(H+'/script.json')):
     for l in s['lines']:
         x=l
         for k,v in SAY.items(): x=x.replace(k,v)
+        x=re.sub(r'q(?=\b|kan)','k',x)  # -q: hampiran sahaja
         torch.manual_seed(7)
         with torch.no_grad(): y=m(**t(x,return_tensors='pt')).waveform[0].numpy()
         i=np.where(abs(y)>.012)[0]; y=y[max(0,i[0]-600):i[-1]+1200]; y=y/abs(y).max()*.85
         f=200; y[:f]*=np.linspace(0,1,f); y[-f:]*=np.linspace(1,0,f)
         a=pos/sr; add(y); e['lines'].append([l,a,pos/sr])
-        add(np.zeros(int((.42 if l[-1] in '.?' else .14)*sr)))
+        add(np.zeros(int((.42 if l[-1] in '.?' else .2)*sr)))
     add(np.zeros(int(.3*sr))); e['end']=pos/sr; T.append(e)
 add(np.zeros(int(1.8*sr))); T[-1]['end']=pos/sr
 sf.write(O+'/vo.wav',np.concatenate(out).astype('f4'),sr); json.dump(T,open(H+'/timing.json','w'),ensure_ascii=False,indent=0)

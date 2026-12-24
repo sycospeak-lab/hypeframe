@@ -1,126 +1,127 @@
-# Skrip suara: Asal Usul Nasi Kandar
+# Skrip suara (loghat Penang): Asal Usul Nasi Kandar
 
 Tempoh kira-kira 2 minit. Rakam **satu fail untuk setiap babak** dan namakan ikut nombor: `01.m4a`, `02.m4a` … `13.m4a`.
 
 - Setiap baris baharu bermaksud jeda pendek (kira-kira setengah saat). Jeda ini yang menyelaraskan sari kata.
 - Rakam di bilik senyap, telefon kira-kira sejengkal dari mulut. Tersilap? Rakam semula babak itu sahaja.
 - Panjang rakaman bebas. Video akan ikut tempo suara anda.
+- Ejaan `-q` (kandaq, segaq, campuq) hanya panduan. Sebut macam hang bercakap hari-hari.
 - Mahu ubah ayat? Beritahu dahulu, supaya sari kata turut diubah.
 
 ## 01 · Pembuka (~8 saat)
 
-Kenapa nasi kandar di Pulau Pinang  
-rasa lain macam?  
-Jawapannya bermula lebih 100 tahun dulu,  
-di atas bahu seorang penjual.  
+Awat nasi kandaq kat Penang ni  
+rasa dia lain macam?  
+Cerita dia mula lebih 100 tahun dulu,  
+atas bahu sorang penjual.  
 
 *Buat penonton tertanya. Naikkan nada di "lain macam?"*
 
 ## 02 · Pelabuhan (~9 saat)
 
-Awal abad ke-20,  
-pelabuhan Weld Quay di George Town sangat sibuk.  
-Buruh dermaga perlukan makanan  
+Awai abad ke-20,  
+pelabuhan Weld Quay kat George Town punyalah sibuk.  
+Buruh kat situ nak makanan  
 yang cepat dan mengenyangkan.  
 
 *Bercerita, tenang. Weld Quay: "weld-ki".*
 
 ## 03 · Kayu kandar (~10 saat)
 
-Peniaga India Muslim datang memikul kayu kandar.  
-Satu hujung nasi putih,  
-satu hujung lagi kari.  
-Dari situlah datangnya nama nasi kandar.  
+Peniaga India Muslim mai pikoi kayu kandaq.  
+Sebelah nasi putih,  
+sebelah lagi kari.  
+Pasai tu la nama dia nasi kandaq.  
 
-*Perlahan sedikit di "satu hujung… satu hujung lagi…"*
+*Perlahan sedikit di "sebelah… sebelah lagi…"*
 
 ## 04 · 1907 (~11 saat)
 
-Pada tahun 1907,  
-keluarga Hameediyah mula berniaga di bawah pokok,  
-di Lebuh Campbell.  
-Kini ia diiktiraf sebagai restoran nasi kandar tertua.  
+Tahun 1907,  
+keluarga Hameediyah mula meniaga bawah pokok,  
+kat Lebuh Campbell.  
+La ni dia diiktiraf restoran nasi kandaq paling tua.  
 
-*1907: "seribu sembilan ratus tujuh". Tekankan "tertua".*
+*1907: "seribu sembilan ratus tujuh". Tekankan "paling tua".*
 
 ## 05 · Dari bahu ke kedai (~9 saat)
 
-Selepas Perang Dunia Kedua,  
-penjual beralih dari bahu ke gerai.  
-Menjelang tahun 1970-an,  
-makin ramai membuka restoran.  
+Lepaih Perang Dunia Kedua,  
+depa tukaq dari bahu ke gerai.  
+Masuk tahun 1970-an,  
+lagi ramai yang bukak restoran.  
 
 *1970-an: "tahun tujuh puluhan".*
 
 ## 06 · Kenapa terkenal (~11 saat)
 
-Kenapa ia terus terkenal?  
-Hidangannya cepat,  
-lauknya banyak pilihan,  
-dan semua kaum makan semeja.  
-Restoran berangkai pula membawanya  
-keluar dari Pulau Pinang.  
+Awat dia terkenai sampai la ni?  
+Hidangan dia cepat,  
+lauk dia banyak pilihan,  
+semua kaum boleh makan semeja.  
+Restoran berangkai pulak bawak dia  
+keluaq dari Pulau Pinang.  
 
 *Lebih laju dan ceria. Tiga sebab, tiga rentak.*
 
 ## 07 · Warisan negeri (~7 saat)
 
-Pada tahun 2026,  
-nasi kandar diwartakan  
-sebagai warisan negeri Pulau Pinang.  
+Tahun 2026,  
+nasi kandaq diwartakan  
+jadi warisan negeri Pulau Pinang.  
 
 *Bangga. 2026: "dua ribu dua puluh enam".*
 
 ## 08 · Soalan besar (~8 saat)
 
-Jadi, kenapa di Penang lebih sedap?  
-Tiada kajian yang membuktikannya.  
-Tetapi pengusaha dan peminat  
-memberi empat sebab.  
+Jadi, awat kat Penang lagi sedap?  
+Kajian yang sahkan, tak dak.  
+Tapi tokey kedai dengan peminat  
+habaq ada empat sebab.  
 
-*Berhenti sesaat selepas "lebih sedap?"*
+*Berhenti sesaat selepas "lagi sedap?"*
 
 ## 09 · Sebab 1: Rempah (~8 saat)
 
 Satu, rempah.  
-Ada kedai lama yang mengisar rempah sendiri.  
-Jintan manis, jintan putih,  
-lada putih, badam dan gajus.  
+Ada kedai lama yang giling rempah sendiri.  
+Jintan manih, jintan putih,  
+lada putih, badam, gajuih.  
 
 *Sebut rempah satu per satu.*
 
 ## 10 · Sebab 2: Joki (~9 saat)
 
 Dua, joki.  
-Dialah yang mencampur kuah.  
-Beberapa jenis kari dibanjirkan atas nasi,  
-supaya setiap suap kaya dengan rasa.  
+Dia ni la yang campuq kuah.  
+Dua tiga jenih kari dibanjiaqkan atas nasi,  
+bagi tiap suap kaw rasa dia.  
 
 *Buat macam tengah tengok kuah melimpah.*
 
 ## 11 · Sebab 3: Segar (~5 saat)
 
-Tiga, segar.  
-Lauk dimasak setiap hari,  
-dan dijual sampai habis.  
+Tiga, segaq.  
+Lauk masak hari-hari,  
+jual sampai habih.  
 
 *Pendek dan yakin.*
 
 ## 12 · Sebab 4: Resipi keluarga (~7 saat)
 
 Empat, resipi keluarga.  
-Diturunkan dari generasi ke generasi,  
-dan disesuaikan dengan selera orang Penang.  
+Turun dari tok nenek sampai ke anak cucu,  
+ikut selera orang Penang.  
 
 *Hangat, lembut.*
 
 ## 13 · Penutup (~11 saat)
 
-Negeri lain pun ada nasi kandar yang sedap.  
-Tapi di Penang,  
-anda menikmati lebih 100 tahun sejarah  
+Negeri lain pun ada nasi kandaq yang sedap.  
+Tapi kat Penang,  
+hang makan sekali lebih 100 tahun sejarah  
 dalam satu pinggan.  
-Jadi, kedai mana pilihan anda?  
+Jadi, kedai mana pilihan hang?  
 
 *Senyum semasa menyebut soalan akhir.*
 
