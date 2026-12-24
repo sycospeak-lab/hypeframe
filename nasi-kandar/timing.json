@@ -1,0 +1,353 @@
+[
+{
+"id": "hook",
+"start": 0.35,
+"lines": [
+[
+"Kenapa nasi kandar di Pulau Pinang",
+0.35,
+2.465125
+],
+[
+"rasa lain macam?",
+2.605125,
+3.8094375
+],
+[
+"Jawapannya bermula lebih 100 tahun dulu,",
+4.2294375,
+6.7916875
+],
+[
+"di atas bahu seorang penjual.",
+6.9316875,
+8.803875
+]
+],
+"end": 9.523875
+},
+{
+"id": "port",
+"start": 9.523875,
+"lines": [
+[
+"Awal abad ke-20,",
+9.523875,
+11.1025
+],
+[
+"pelabuhan Weld Quay di George Town sangat sibuk.",
+11.2425,
+13.771
+],
+[
+"Buruh dermaga perlukan makanan",
+14.191,
+16.3293125
+],
+[
+"yang cepat dan mengenyangkan.",
+16.4693125,
+18.2075
+]
+],
+"end": 18.9275
+},
+{
+"id": "pole",
+"start": 18.9275,
+"lines": [
+[
+"Peniaga India Muslim datang memikul kayu kandar.",
+18.9275,
+22.0496875
+],
+[
+"Satu hujung nasi putih,",
+22.4696875,
+24.1453125
+],
+[
+"satu hujung lagi kari.",
+24.2853125,
+25.89975
+],
+[
+"Dari situlah datangnya nama nasi kandar.",
+26.31975,
+28.7565625
+]
+],
+"end": 29.4765625
+},
+{
+"id": "tree",
+"start": 29.4765625,
+"lines": [
+[
+"Pada tahun 1907,",
+29.4765625,
+32.2444375
+],
+[
+"keluarga Hameediyah mula berniaga di bawah pokok,",
+32.3844375,
+34.9411875
+],
+[
+"di Lebuh Campbell.",
+35.0811875,
+36.261625
+],
+[
+"Kini ia diiktiraf sebagai restoran nasi kandar tertua.",
+36.681625,
+40.415
+]
+],
+"end": 41.135
+},
+{
+"id": "shop",
+"start": 41.135,
+"lines": [
+[
+"Selepas Perang Dunia Kedua,",
+41.135,
+42.7575
+],
+[
+"penjual beralih dari bahu ke gerai.",
+42.8975,
+45.2319375
+],
+[
+"Menjelang tahun 1970-an,",
+45.6519375,
+47.9521875
+],
+[
+"makin ramai membuka restoran.",
+48.0921875,
+50.0585
+]
+],
+"end": 50.7785
+},
+{
+"id": "fame",
+"start": 50.7785,
+"lines": [
+[
+"Kenapa ia terus terkenal?",
+50.7785,
+52.56275
+],
+[
+"Hidangannya cepat,",
+52.98275,
+54.0675
+],
+[
+"lauknya banyak pilihan,",
+54.2075,
+55.824
+],
+[
+"dan semua kaum makan semeja.",
+55.964,
+57.853125
+],
+[
+"Restoran berangkai pula membawanya",
+58.273125,
+60.32725
+],
+[
+"keluar dari Pulau Pinang.",
+60.46725,
+61.90675
+]
+],
+"end": 62.62675
+},
+{
+"id": "heritage",
+"start": 62.62675,
+"lines": [
+[
+"Pada tahun 2026,",
+62.62675,
+65.621125
+],
+[
+"nasi kandar diwartakan",
+65.761125,
+67.445
+],
+[
+"sebagai warisan negeri Pulau Pinang.",
+67.585,
+69.697875
+]
+],
+"end": 70.417875
+},
+{
+"id": "why",
+"start": 70.417875,
+"lines": [
+[
+"Jadi, kenapa di Penang lebih sedap?",
+70.417875,
+72.480625
+],
+[
+"Tiada kajian yang membuktikannya.",
+72.900625,
+74.91775
+],
+[
+"Tetapi pengusaha dan peminat",
+75.33775,
+77.1825625
+],
+[
+"memberi empat sebab.",
+77.3225625,
+78.4814375
+]
+],
+"end": 79.2014375
+},
+{
+"id": "r1",
+"start": 79.2014375,
+"lines": [
+[
+"Satu, rempah.",
+79.2014375,
+80.437625
+],
+[
+"Ada kedai lama yang mengisar rempah sendiri.",
+80.857625,
+83.243625
+],
+[
+"Jintan manis, jintan putih,",
+83.663625,
+85.4265
+],
+[
+"lada putih, badam dan gajus.",
+85.5665,
+87.671125
+]
+],
+"end": 88.391125
+},
+{
+"id": "r2",
+"start": 88.391125,
+"lines": [
+[
+"Dua, joki.",
+88.391125,
+89.2528125
+],
+[
+"Dialah yang mencampur kuah.",
+89.6728125,
+91.4435625
+],
+[
+"Beberapa jenis kari dibanjirkan atas nasi,",
+91.8635625,
+94.54475
+],
+[
+"supaya setiap suap kaya dengan rasa.",
+94.68475,
+97.0520625
+]
+],
+"end": 97.7720625
+},
+{
+"id": "r3",
+"start": 97.7720625,
+"lines": [
+[
+"Tiga, segar.",
+97.7720625,
+98.6280625
+],
+[
+"Lauk dimasak setiap hari,",
+99.0480625,
+100.66675
+],
+[
+"dan dijual sampai habis.",
+100.80675,
+102.520375
+]
+],
+"end": 103.240375
+},
+{
+"id": "r4",
+"start": 103.240375,
+"lines": [
+[
+"Empat, resipi keluarga.",
+103.240375,
+104.622625
+],
+[
+"Diturunkan dari generasi ke generasi,",
+105.042625,
+107.5351875
+],
+[
+"dan disesuaikan dengan selera orang Penang.",
+107.6751875,
+110.1488125
+]
+],
+"end": 110.8688125
+},
+{
+"id": "end",
+"start": 110.8688125,
+"lines": [
+[
+"Negeri lain pun ada nasi kandar yang sedap.",
+110.8688125,
+113.3420625
+],
+[
+"Tapi di Penang,",
+113.7620625,
+114.782
+],
+[
+"anda menikmati lebih 100 tahun sejarah",
+114.922,
+117.955625
+],
+[
+"dalam satu pinggan.",
+118.095625,
+119.53075
+],
+[
+"Jadi, kedai mana pilihan anda?",
+119.95075,
+122.0696875
+]
+],
+"end": 124.5896875
+}
+]
