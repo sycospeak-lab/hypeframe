@@ -50,7 +50,7 @@ function trainMaps(nose){const n=tileNoise(21),w=2048,h=512;
     if(seam<.0012&&v>.1){H-=.35;c=c.map(x=>x*.35)}
     if(glass)return{h:.35,c:[.025,.035,.05],r:.07};
     const dirt=sm(.5,.75,st)*sm(.9,.2,v)*.45+sm(.28,.06,v)*.35;c=lerp3(c,[.27,.23,.18],dirt);r+=dirt*.5;
-    const rust=sm(.56,.66,f+sm(.2,.06,v)*.12+sm(.009,0,seam)*.09+(b-.5)*.2);
+    const rust=sm(.6,.68,f*.55+b*.2+sm(.24,.06,v)*.26+sm(.008,0,seam)*sm(.75,.2,v)*.2);
     c=lerp3(c,[.33+f*.12,.14+f*.08,.05],rust*.9);r=mix(r,.95,rust);H+=rust*.28+f*.03;
     return{h:H,c,r}});
   const E=document.createElement('canvas');E.width=1024;E.height=256;const x=E.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,1024,256);
@@ -88,7 +88,7 @@ export function init(canvas,W=1080,H=1920,opt={}){
   const pm=new T.PMREMGenerator(R),envs={};
   const setSky=m=>{skyU.top.value.set(m.top);skyU.hor.value.set(m.hor);skyU.sd.value.copy(V(m.sd).normalize());skyU.sc.value.set(m.sun)};
   for(const k in MOOD){setSky(MOOD[k]);const s=new T.Scene();s.add(new T.Mesh(new T.SphereGeometry(50,32,20),skyM));const gr=new T.Mesh(new T.CircleGeometry(49,24).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:new T.Color(MOOD[k].hor).multiplyScalar(.28)}));gr.position.y=-2;s.add(gr);envs[k]=pm.fromScene(s,0,.1,100).texture}
-  const sun=new T.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:200});sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;S.add(sun,sun.target);
+  const sun=new T.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(opt.sh||1536,opt.sh||1536);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:200});sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;S.add(sun,sun.target);
 
   const std=(m,o={})=>new T.MeshStandardMaterial({...m,...o});
   const add=(g,m,o={})=>{const q=new T.Mesh(g,m);q.receiveShadow=true;q.castShadow=!!o.cast;S.add(q);return q};
@@ -98,7 +98,7 @@ export function init(canvas,W=1080,H=1920,opt={}){
   for(let i=0;i<gp.count;i++){const x=gp.getX(i),z=gp.getZ(i);gp.setY(i,hAt(x,z)-.06)}gg.computeVertexNormals();
   add(gg,std(rep(grass(),46,92)));
   const bal=new T.Shape([[-3.6,0],[-2.1,.46],[2.1,.46],[3.6,0]].map(p=>new T.Vector2(...p))),bg=new T.ExtrudeGeometry(bal,{depth:LEN,bevelEnabled:false,steps:1});bg.translate(0,0,-LEN/2);
-  add(bg,std(rep(gravel(),.42,.42)));
+  add(bg,std(rep(gravel(),.7,.7)));
   // rel: badan berkarat, permukaan atas digilap roda
   const rm=std(rep(steel(),1,160),{metalness:.35}),pol=new T.MeshStandardMaterial({color:0xd4d8dc,metalness:1,roughness:.16});
   for(const x of[-.72,.72]){add(new T.BoxGeometry(.08,.17,LEN).translate(x,.63,0),rm,{cast:1});add(new T.BoxGeometry(.19,.035,LEN).translate(x,.565,0),rm);add(new T.BoxGeometry(.066,.012,LEN).translate(x,.72,0),pol)}
@@ -181,10 +181,10 @@ export function init(canvas,W=1080,H=1920,opt={}){
   const ghostM=new T.MeshBasicMaterial({color:0x8fe8ff,wireframe:true,transparent:true,opacity:.55,fog:false}),ghost=new T.Group();for(let i=0;i<NC;i++){const b=new T.Mesh(i?midG:headG,ghostM);b.position.z=-22-i*22.5;ghost.add(b)}S.add(ghost);
   // isyarat merah
   const sig=new T.Group();sig.add(new T.Mesh(new T.CylinderGeometry(.07,.07,3.6,10).translate(0,1.8,0),metal),new T.Mesh(new T.BoxGeometry(.55,1.25,.3).translate(0,3.9,0),under));const redM=new T.MeshStandardMaterial({color:0x220000,emissive:0xff2010,emissiveIntensity:12}),grnM=new T.MeshStandardMaterial({color:0x021a08,emissive:0x20ff70,emissiveIntensity:0});
-  for(const[m,y]of[[redM,4.2],[grnM,3.6]])sig.add(new T.Mesh(new T.SphereGeometry(.17,16,12).translate(0,y,.14),m));sig.position.set(3.1,.1,14);const redL=new T.PointLight(0xff3018,0,14,1.8);redL.position.set(0,4.2,.7);sig.add(redL);S.add(sig);
+  for(const[m,y]of[[redM,4.2],[grnM,3.6]])sig.add(new T.Mesh(new T.SphereGeometry(.17,16,12).translate(0,y,.14),m));sig.position.set(-3.3,.1,13);const redL=new T.PointLight(0xff3018,0,14,1.8);redL.position.set(0,4.2,.7);sig.add(redL);S.add(sig);
 
   // ---------- 4 & 6. bloom + grading ----------
-  const rt=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,samples:4}),C=new EffectComposer(R,rt);C.addPass(new RenderPass(S,cam));
+  const rt=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,samples:opt.aa??2}),C=new EffectComposer(R,rt);C.addPass(new RenderPass(S,cam));
   const bloom=new UnrealBloomPass(new T.Vector2(W/2,H/2),.42,.6,1.05);C.addPass(bloom);C.addPass(new OutputPass());
   const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},tint:{value:V([1,1,1])},sat:{value:1},dim:{value:0},s:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader:'varying vec2 u;uniform sampler2D tDiffuse;uniform vec3 tint;uniform float sat,dim,s;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23))+s)*43758.5);}void main(){vec3 c=texture2D(tDiffuse,u).rgb;c*=tint;float l=dot(c,vec3(.21,.72,.07));c=mix(vec3(l),c,sat);c=mix(c,c*c*(3.-2.*c),.28);c+=vec3(-.006,.004,.012)*(1.-l);vec2 q=u-.5;c*=1.-dot(q,q)*.55;c*=1.-dim;c+=(h(gl_FragCoord.xy)-.5)*.02;gl_FragColor=vec4(c,1.);}'});C.addPass(grade);
@@ -197,7 +197,7 @@ export function init(canvas,W=1080,H=1920,opt={}){
     const u=road.material.uniforms;u.amb.value.set(m.top).lerp(new T.Color(m.hor),.5).multiplyScalar(m.amb*1.25);u.sunC.value.set(m.sun).multiplyScalar(m.si);u.sunD.value.copy(V(m.sd).normalize());u.fogC.value.set(m.hor);u.fogD.value=m.fog;u.lamp.value=m.lamp;return m}
   // [mula, suasana, fn(u saat, k 0..1)] -> z tren, kamera, sasaran
   const SH=[
-   [0,'mendung',(u,k)=>({z:-46+u*9,c:[7.6,1.5,24-u*.5],a:[1,2.6,0+u*2]})],
+   [0,'mendung',(u,k)=>({z:-24+u*5,c:[7.6,1.5,24-u*.5],a:[1,2.6,0+u*2]})],
    [6,'kabus',(u,k)=>({z:6+u*.6,ghost:1,c:[mix(9.5,7.5,k),2.0,18],a:[0,2.4,-2]})],
    [14,'mendung',(u,k)=>({z:-40+u*11,c:[6.6,1.7,-20+u*11],a:[-.4,2.2,-42+u*11]})],
    [22,'senja',(u,k)=>({z:9-24*Math.pow(1-cl(u/4),2),c:[mix(6.8,6.2,k),1.5,22.5],a:[1.4,2.7,6],red:1,brake:u<4})],
@@ -205,7 +205,7 @@ export function init(canvas,W=1080,H=1920,opt={}){
    [41,'senja',(u,k)=>({z:9,c:[mix(4.6,5.6,k),1.9,mix(17.5,19.5,k)],a:[.4,2.3,5],red:1,dark:1,hl:u<.9?(Math.sin(u*40)>0?.8:.05):0})],
    [49,'kabus',(u,k)=>({z:9+Math.pow(Math.max(0,u-1.5),2)*.62,c:[7.4,1.6,25+Math.pow(Math.max(0,u-2),2)*.5],a:[.8,2.5,8+Math.pow(Math.max(0,u-1.7),2)*.6],grn:1})],
    [57,'mendung',(u,k)=>({z:-30+u*12,c:[17,15,-6+u*12],a:[0,0,-36+u*12]})],
-   [65,'mendung',(u,k)=>({z:-60+u*5,c:[9,2.2,28],a:[1,3,0],dim:.35})],
+   [65,'mendung',(u,k)=>({z:-60+u*5,c:[9,2.2,28],a:[1,3,0],dim:.3})],
    [76,'emas',(u,k)=>({z:-40+u*7,c:[8.6,1.3,mix(-8,-14,k)+u*7],a:[0,2.4,-50+u*7],dim:.3})],
    [90,'emas',(u,k)=>({z:-52+u*17,c:[5.4,1.25,20],a:[mix(.5,1.2,k),2.4,mix(0,8,k)]})],
    [96,'emas',()=>({z:0,c:[7,2,20],a:[0,2,0]})]];

@@ -17,9 +17,9 @@ const big=(x,y,s,size,f='#fff',sw=22)=>txt(x,y,s,size,f,`class="d" stroke="${INK
 
 // ---------- dialog (audio.py guna senarai yang sama) ----------
 const SAY=[
- {a:6.0,b:7.5,w:'mat',l:['E.C. bunyi macam…','<tspan fill="#d6303f">IS!</tspan>'],x:640,y:1190},
- {a:7.7,b:9.1,w:'mat',l:['R tu…','<tspan fill="#d6303f">RA!</tspan>'],x:640,y:1190},
- {a:9.3,b:10.7,w:'mat',l:['L tu…','<tspan fill="#d6303f">EL!</tspan>'],x:640,y:1190},
+ {a:6.0,b:7.5,w:'mat',l:['E.C. bunyi macam…','<tspan fill="#d6303f">IS!</tspan>'],x:640,y:1190,tx:-230},
+ {a:7.7,b:9.1,w:'mat',l:['R tu…','<tspan fill="#d6303f">RA!</tspan>'],x:560,y:1190,tx:-90},
+ {a:9.3,b:10.7,w:'mat',l:['L tu…','<tspan fill="#d6303f">EL!</tspan>'],x:560,y:1190,tx:-90},
  {a:15.7,b:17.2,w:'tren',l:['OI! Guano','demo ni?!'],x:540,y:330},
  {a:17.4,b:19.4,w:'tren',l:['Ambo ni','KERETAPI jah!'],x:540,y:330},
  {a:26.9,b:29.4,w:'mat',l:['Itulah yang DIORANG','nak kau percaya…'],x:560,y:1130,tx:-250},
@@ -28,7 +28,7 @@ const SAY=[
  {a:45.6,b:47.0,w:'tren',l:['Namo demo','sapo?'],x:700,y:480,tx:60},
  {a:47.2,b:48.4,w:'mat',l:['M… Mat.'],x:330,y:890,tx:0},
  {a:48.6,b:49.8,w:'tren',l:['Tambah “TA”.'],x:690,y:500,tx:70},
- {a:54.6,b:56.2,w:'mat',l:['Eh… Nasi Kerabu.','N.K.…'],x:540,y:800,tx:0},
+ {a:54.6,b:56.2,w:'mat',l:['Eh… Nasi Kerabu.','N… K…'],x:540,y:800,tx:0},
  {a:56.3,b:58.4,w:'mat',l:['NORTH KOREA?!'],x:540,y:830,tx:0},
 ];
 const plain=s=>s.replace(/<[^>]+>/g,'');
@@ -45,7 +45,7 @@ function bubbles(t){return SAY.filter(s=>t>=s.a&&t<s.b).map(s=>{
 // ---------- watak ----------
 // Mat: asal koordinat di dagu
 function mat(x,y,s,t,o={}){
-  const m=talk(t,'mat'),bl=(t%3.1)<.12?.1:1,lx=(o.lx||0)*9,ly=(o.ly||0)*8,sc=o.scared;
+  const m=talk(t,'mat'),bl=((t+1)%3.1)<.12?.1:1,lx=(o.lx||0)*9,ly=(o.ly||0)*8,sc=o.scared;
   const arm=(sx,hx,hy)=>path(`M${sx*92} 62 Q${sx*160} ${(62+hy)/2+30} ${hx} ${hy}`,'none',`stroke="${INK}" stroke-width="56" stroke-linecap="round"`)+
     path(`M${sx*92} 62 Q${sx*160} ${(62+hy)/2+30} ${hx} ${hy}`,'none',`stroke="#c98a5b" stroke-width="38" stroke-linecap="round"`)+circ(hx,hy,29,'#c98a5b',st(8));
   const eye=ex=>circ(ex,-128,45,'#fff',st(8))+g(ex+lx,-128+ly,1,0,`<ellipse rx="${sc?9:15}" ry="${(sc?9:15)*bl}" fill="${INK}"/>`);
@@ -101,7 +101,7 @@ function s1(t){ // bilik pukul 3 pagi
    +`<text x="-285" y="-152" font-size="52" fill="${INK}">mat_kaji_sendiri</text>`
    +ln.map((q,i)=>`<text x="-405" y="${-46+i*88}" font-size="72" fill="${i==2?'#d6303f':INK}">${q}${i==ln.length-1&&t<3.2&&t%.5<.3?'▏':''}</text>`).join('')
    +(t>3.7?g(0,292,back(p(t,3.7,.3)),0,txt(0,0,'❤ 3 like (2 dari akaun sendiri)',48,'#7a7590')):''));
-  return s+capt(195,'Pukul 3 pagi. Budak thread dapat ilham.',1,48);
+  return s+capt(195,'Pukul 3 pagi. Budak thread dapat ilham.',1,44);
 }
 function s2(t){ // papan konspirasi
   const [dx,dy]=shake(t,11,.8,22),zo=1;
@@ -115,7 +115,7 @@ function s2(t){ // papan konspirasi
     s+=g(x,830,k,(x%7)-3,rect(-w/2,-120,w,240,10,'#ffe27a',st(9))+txt(0,64,c,170,'#d6303f','class="d"'));
     from.forEach(f=>{s+=path(`M${f} 262L${mix(f,x,q)} ${mix(262,730,q)}`,'none','stroke="#e2343f" stroke-width="9"')+pin(f,262)});s+=pin(x,730)});
   if(t>12){s+=g(300,590,back(p(t,12,.3)),-5,rect(-215,-70,430,140,8,'#ffb3c7',st(8))+txt(0,-8,'E jadi I? C jadi S?',46,INK)+txt(0,46,'Takpe, janji ngam.',46,INK))}
-  if(t>12.7){const k=mix(3,1,out(p(t,12.7,.18)));s+=g(720,1120,k,-9,rect(-270,-66,540,132,14,'#fff','stroke="#d6303f" stroke-width="12"')+txt(0,-4,'SUMBER:',42,'#d6303f','class="d"')+txt(0,50,'TRUST ME BRO',62,'#d6303f','class="d"'))}
+  if(t>12.7){const k=mix(3,1,out(p(t,12.7,.18)));s+=g(735,600,k*.88,-7,rect(-270,-66,540,132,14,'#fff','stroke="#d6303f" stroke-width="12"')+txt(0,-4,'SUMBER:',42,'#d6303f','class="d"')+txt(0,50,'TRUST ME BRO',62,'#d6303f','class="d"'))}
   const wow=t>11;
   s+=mat(wow?540:230,1530,wow?1.0:.92,t,wow?{L:[-215,-150],R:[215,-150],open:t<13.4,lx:0,scared:t>14}:{L:[-140,230],R:[190,-130],lx:.8,ly:-.9});
   if(wow&&t<12.7)s+=g(540,1100,back(p(t,11,.25)),-3,big(0,0,'TERBONGKAR!!!',132,'#ffd84d'));
@@ -144,7 +144,7 @@ function s4(t){ // maksud sebenar
   if(t>23)s+=capt(940,'Laluan Rel Pantai Timur',back(p(t,23,.3)),62);
   if(t>24&&t<26.9){const q=io(p(t,24.1,1.9));
     s+=g(0,0,1,0,path('M130 1140H950','none',st(22))+path(`M130 1140H${mix(130,950,q)}`,'none','stroke="#ffd84d" stroke-width="11" stroke-linecap="round"')
-    +[['Kota Bharu',130],['K. Terengganu',335],['Kuantan',540],['Gombak',745],['Port Klang',950]].map(([n,x],i)=>q>=i/4-.02?circ(x,1140,22,'#fff',st(9))+txt(x,i%2?1072:1212,n,46,INK,'stroke="#fff" stroke-width="10" paint-order="stroke"'):'').join(''))}
+    +[['Kota Bharu',130],['K. Terengganu',335],['Kuantan',540],['Gombak',745],['Port Klang*',950]].map(([n,x],i)=>q>=i/4-.02?circ(x,1140,22,i>3?'#c9d3dd':'#fff',st(9))+txt(x,i%2?1072:1212,n,46,INK,'stroke="#fff" stroke-width="10" paint-order="stroke"'):'').join('')+(q>.97?txt(890,1262,'*fasa 2, belum siap',36,INK):''))}
   s+=train(770,1580,.72,t,{lx:t>26.8?-.9:-.3,ly:t>26.8?.1:-.8,flat:t>27});
   s+=mat(270,1530,.8,t,{lx:t>26.9?0:.5,ly:t>26.9?0:-1,L:[-150,230],R:t>26.9?[70,-15]:[150,230],scared:t<26.5});
   return s;
@@ -212,5 +212,4 @@ function s7(t){ // jalan-jalan pantai timur
   return s;
 }
 const SC=[[0,s1],[5.5,s2],[15,s3],[19.6,s4],[29.5,s5a],[31.8,t=>k1(t,31.8)],[35.8,t=>k2(t,35.8)],[39.8,t=>k3(t,39.8)],[43.8,s6],[53,s7]];
-function render(t){let i=SC.length-1;while(SC[i][0]>t)i--;document.getElementById('v').innerHTML=SC[i][1](t)+bubbles(t)}
-if(typeof module!='undefined')module.exports={SAY:SAY.map(s=>({a:s.a,b:s.b,w:s.w,n:plain(s.l.join(' ')).length})),SC:SC.map(s=>s[0]),DUR};
+function cartoon(t){let i=SC.length-1;while(SC[i][0]>t)i--;return SC[i][1](t)+bubbles(t)}

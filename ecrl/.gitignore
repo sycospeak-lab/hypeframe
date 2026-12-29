@@ -1,3 +1,5 @@
 node_modules/
 audio.wav
+plan.json
 scene3d.bundle.js
+.frames/
