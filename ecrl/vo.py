@@ -11,9 +11,9 @@ H=[(.8,3.3,'t','sebelum awak percaya thread pelik pelik'),(3.4,5.9,'t','dengar d
 (41.2,46.5,'n','azmin ali umum batal. tapi kalau batal, perlu bayar hampir dua puluh dua bilion.'),(46.6,48.9,'t','bayar, tapi tiada kereta api?'),
 (49.2,53.9,'n','akhirnya kerajaan yang sama sambung semula, dengan kos bina lebih murah.'),(54.0,56.8,'t','putus, lepas tu sambung. macam bekas kekasih.'),
 (57.2,61.9,'n','selepas itu laluan ditukar balik ke utara, dan kos naik semula.'),(62.0,64.8,'t','pening kepala saya. yang mana satu ni?'),
-(65.3,72.8,'n','kos penuh asal, hampir lapan puluh enam bilion. kos akhir, hampir tujuh puluh lima bilion. jimat sebelas bilion.'),(73.0,75.9,'t','jangan banding kos bina dengan kos penuh, ya.'),
-(76.2,89.8,'n','jadi, berbaloi atau tidak? memang jimat. tapi siapnya lewat dua tahun setengah, dan jimatnya susut selepas laluan ditukar balik. najib kata murah sebab skop dipotong. pemilik projek kata, bukan sebab itu saja. anda nilailah.'),
-(90.1,92.3,'n','kini, i si ar el beroperasi.'),(92.4,95.6,'t','akhirnya, saya berjalan!')]
+(65.3,72.8,'n','kos penuh asal, hampir lapan puluh enam bilion. kos akhir, hampir tujuh puluh lima bilion. jimat sebelas bilion.'),(73.0,75.8,'t','jangan banding kos bina dengan kos penuh, ya.'),
+(75.9,90.1,'n','jadi, berbaloi atau tidak? memang jimat. tapi siapnya lewat dua tahun setengah, dan jimatnya susut selepas laluan ditukar balik. najib kata murah sebab skop dipotong. pemilik projek kata, bukan sebab itu saja. anda nilailah.'),
+(90.3,92.5,'n','kini, i si ar el beroperasi.'),(92.6,95.6,'t','akhirnya, saya berjalan!')]
 K=[(.3,5.2,'n','pukul tiga pagi, seorang budak thread dapat ilham.'),(6.0,7.6,'m','i si, bunyi macam is!'),(7.7,9.2,'m','ar tu, ra!'),(9.3,10.8,'m','el tu, el!'),(11.1,12.6,'m','terbongkar!'),(12.8,14.4,'n','sumber, tras mi bro.'),
 (15.7,17.3,'t','hoi! apa awak merepek ni?'),(17.4,19.5,'t','saya ni cuma kereta api!'),(20.0,22.8,'t','is. kos. reil. ling.'),(23.1,26.0,'t','laluan rel pantai timur'),(26.9,29.5,'m','itulah yang mereka nak awak percaya'),(29.7,31.7,'t','oh, begitu. mari guna logik awak'),
 (31.9,35.6,'n','kei ti em, jadi ketam. patutlah jalan perlahan.'),(35.9,39.6,'n','em ar ti, jadi mertua. patutlah kena jaga jarak.'),(39.9,43.6,'n','i ti es, jadi alien. patutlah laju.'),
