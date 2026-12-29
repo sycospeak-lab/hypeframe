@@ -1,0 +1,1 @@
+{"name":"ecrl-story","private":true,"scripts":{"build":"esbuild scene3d.js --bundle --minify --format=iife --outfile=scene3d.bundle.js","audio":"python3 audio.py","render":"node render.js 30"},"dependencies":{"esbuild":"^0.28.2","three":"^0.188.0"}}
