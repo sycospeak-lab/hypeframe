@@ -1,4 +1,4 @@
-"""Guide track: the melody (+ optional sung guide vocal) that steers ACE-Step's timing and tune."""
+"""python band.py VOCAL.wav SONG.wav - synthesises the band and mixes it under the vocal."""
 import numpy as np, soundfile as sf, sys, os
 from song import build,B
 SR=48000
@@ -31,9 +31,10 @@ for x in s["sections"]:
     if x["kind"] in("guess",): band(x["start"],L,[G,G],.5)
     elif x["kind"]=="outro": band(x["start"],2,[C,G]); [add(bk,x["start"]+4,pluck(m,1.8),.15) for m in (48,60,64,67,72)]
     else: band(x["start"],L,PROG)
-for t,m,d in notes: add(mel,t,tone(m,d,vib=.15),.22); add(mel,t,pluck(m+12,.4),.06)
+for t,m,d in notes: add(mel,t,pluck(m+12,.6),.5)      # glockenspiel doubles the tune
 if __name__=="__main__":
-    out=sys.argv[1]; x=mel+bk
-    if len(sys.argv)>2:
-        v,_=sf.read(sys.argv[2]); v=np.pad(v,(0,max(0,N-len(v))))[:N]; x=mel*.25+bk*.7+v
-    sf.write(out+"/guide.wav",np.stack([x,x],1)/np.abs(x).max()*.9,SR); sf.write(out+"/backing.wav",bk,SR)
+    v,_=sf.read(sys.argv[1]); n=min(N,len(v)); v=v[:n]
+    rms=lambda x:np.sqrt(np.mean(x[8*SR:180*SR]**2))
+    b=bk[:n]/rms(bk)*.055; m=mel[:n]/rms(mel)*.030; e=int(.012*SR)
+    band=np.stack([b+m,b+np.r_[np.zeros(e),m[:-e]]],1)
+    x=v/rms(v)*.10+band; sf.write(sys.argv[2],x/np.abs(x).max()*.95,SR)

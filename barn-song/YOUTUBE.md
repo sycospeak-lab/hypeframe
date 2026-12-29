@@ -40,4 +40,4 @@ Wave goodbye now to the barn! See you next time!
 
 **Upload settings**
 - Audience: **Yes, it's made for kids** (comments, end screens and cards are switched off for these videos)
-- The vocals and music are AI-generated: check YouTube's current altered/synthetic content question when you upload
+- The voices are AI-generated (Kokoro): check YouTube's current altered/synthetic content question when you upload
