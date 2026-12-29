@@ -137,12 +137,16 @@ export function init(canvas,W=1080,H=1920,opt={}){
   const spots=[],clumps=[...Array(120)].map(()=>[(rnd()<.55?-1:1)*(14+Math.pow(rnd(),1.4)*95)+3,(rnd()-.5)*LEN*.97,5+rnd()*13]);
   const TREES=opt.trees||1200;let guard=0;
   while(spots.length<TREES&&guard++<90000){const c=clumps[rnd()*clumps.length|0],a=rnd()*6.283,d=Math.sqrt(rnd())*c[2],x=c[0]+Math.cos(a)*d,z=c[1]+Math.sin(a)*d;if(x>-10.5&&x<16||Math.abs(z)>LEN/2||spots.some(s=>(s[0]-x)**2+(s[1]-z)**2<3.2))continue;spots.push([x,z])}
-  const leafM=std({map:leafT},{alphaTest:.45,side:T.DoubleSide,roughness:.85,vertexColors:true}),tr=new T.InstancedMesh(trunkG,std(rep(bark(),2,5)),spots.length),lf=new T.InstancedMesh(leafG,leafM,spots.length);
+  const leafM=new T.MeshLambertMaterial({map:leafT,alphaTest:.45,side:T.DoubleSide,vertexColors:true}),tr=new T.InstancedMesh(trunkG,std(rep(bark(),2,5)),spots.length),lf=new T.InstancedMesh(leafG,leafM,spots.length);
   const q=new T.Quaternion,E=new T.Euler,col=new T.Color;
   spots.forEach(([x,z],i)=>{const edge=Math.min(1,(Math.abs(x-3)-10)/25),h=mix(7,15,edge)*(.7+rnd()*.75);E.set((rnd()-.5)*.14,rnd()*6.283,(rnd()-.5)*.14);q.setFromEuler(E);const w=h*(.85+rnd()*.5);M.compose(V([x,hAt(x,z)-.2,z]),q,V([w,h,w]));tr.setMatrixAt(i,M);lf.setMatrixAt(i,M);lf.setColorAt(i,col.setHSL(.25+rnd()*.08,.34+rnd()*.2,.2+rnd()*.13))});
   tr.castShadow=lf.castShadow=true;tr.receiveShadow=lf.receiveShadow=true;S.add(tr,lf);
   // semak rendah di tepi supaya pangkal hutan tak kosong
   const bs=new T.InstancedMesh(leafG,leafM,900);for(let i=0;i<900;i++){const s=rnd()<.5?-1:1,x=3+s*(10.5+Math.pow(rnd(),1.7)*30),z=(rnd()-.5)*LEN;const h=1.4+rnd()*2.2;E.set(0,rnd()*6.283,0);q.setFromEuler(E);M.compose(V([x,hAt(x,z)-h*.42,z]),q,V([h*2,h*1.15,h*2]));bs.setMatrixAt(i,M);bs.setColorAt(i,col.setHSL(.24+rnd()*.08,.36+rnd()*.2,.2+rnd()*.12))}S.add(bs);bs.receiveShadow=true;
+  // pecah ikut petak 26 m supaya petak di luar pandangan tak dilukis (frustum culling)
+  const forestG=new T.Group();S.add(forestG);
+  for(const src of[tr,lf,bs]){const B={};for(let i=0;i<src.count;i++){src.getMatrixAt(i,M);(B[Math.floor(M.elements[14]/26)]??=[]).push(i)}
+    for(const k in B){const m=new T.InstancedMesh(src.geometry,src.material,B[k].length);B[k].forEach((i,j)=>{src.getMatrixAt(i,M);m.setMatrixAt(j,M);if(src.instanceColor){src.getColorAt(i,col);m.setColorAt(j,col)}});m.castShadow=src.castShadow;m.receiveShadow=true;m.computeBoundingSphere();forestG.add(m)}S.remove(src);src.dispose()}
   // bukit jauh
   for(const[k,x0]of[[0,-150],[1,165]]){const g=new T.PlaneGeometry(700,90,70,6),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i),v=(p.getY(i)+45)/90;p.setY(i,v*(38+18*Math.sin(u*.021+k*2)+9*Math.sin(u*.057+k)+4*Math.sin(u*.13)))}g.rotateY(k?-Math.PI/2:Math.PI/2);g.translate(x0,-2,0);g.computeVertexNormals();const m=new T.Mesh(g,new T.MeshStandardMaterial({color:0x2c4a30,roughness:1}));S.add(m)}
 
@@ -218,5 +222,5 @@ export function init(canvas,W=1080,H=1920,opt={}){
       sky.position.copy(cam.position);const f=s.a[2];sun.target.position.set(0,0,f);sun.position.copy(V(m.sd).normalize().multiplyScalar(90)).add(sun.target.position);
       const b=Math.round(f/24);pls.forEach((l,i)=>l.position.set(HX,LY-.5,(b+[0,-1,1][i])*24));
       grade.uniforms.dim.value=s.dim||0;grade.uniforms.s.value=(t*7.3)%10;R.info.reset();cam.updateMatrixWorld();C.render();return{trees:spots.length,calls:R.info.render.calls,tris:R.info.render.triangles}},
-    forest(v){tr.visible=lf.visible=bs.visible=v}}}
+    forest(v){forestG.visible=v}}}
 if(typeof window!='undefined')window.Scene3D={init};
