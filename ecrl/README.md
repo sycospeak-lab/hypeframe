@@ -15,9 +15,10 @@ Video animasi menegak 1080x1920, 2:34. Bahagian sejarah (0:00–1:36) guna 3D Th
     pip install torch transformers numpy && python3 vo.py
     python3 audio.py
     node render.js shots 1,5,10 /folder   # semak gambar
-    node render.js 24 2                   # video penuh -> ecrl.mp4
+    node render.js bg 24 3                # latar 3D, sekali sahaja, lebih kurang setengah jam
+    node render.js 24                     # gabung teks + audio -> ecrl.mp4, beberapa minit
 
-Render 3D guna CPU ambil lebih kurang setengah jam. Padam `.frames/` kalau tukar kandungan.
+Tukar teks atau VO: ulang langkah akhir sahaja. Padam `.bg/` hanya kalau `scene3d.js` berubah.
 Reka bentuk kereta api ialah rekaan, bukan model ECRL sebenar.
 
 ## Sumber fakta

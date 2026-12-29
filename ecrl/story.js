@@ -20,12 +20,12 @@ const SAY=[
  {a:6.0,b:7.5,w:'mat',l:['E.C. bunyi macam…','<tspan fill="#d6303f">IS!</tspan>'],x:640,y:1190,tx:-230},
  {a:7.7,b:9.1,w:'mat',l:['R tu…','<tspan fill="#d6303f">RA!</tspan>'],x:560,y:1190,tx:-90},
  {a:9.3,b:10.7,w:'mat',l:['L tu…','<tspan fill="#d6303f">EL!</tspan>'],x:560,y:1190,tx:-90},
- {a:15.7,b:17.2,w:'tren',l:['WEH! Ngape','awok ni?!'],x:540,y:330},
- {a:17.4,b:19.4,w:'tren',l:['Koi ni','KERETAPI aje!'],x:540,y:330},
- {a:26.9,b:29.4,w:'mat',l:['Itulah yang DIORANG','nak kau percaya…'],x:560,y:1130,tx:-250},
- {a:29.7,b:31.6,w:'tren',l:['Oh gitu. Meh kite','guna logik awok.'],x:540,y:420},
+ {a:15.7,b:17.2,w:'tren',l:['HOI! Apa awak','merepek ni?!'],x:540,y:330},
+ {a:17.4,b:19.4,w:'tren',l:['Saya ni cuma','KERETA API!'],x:540,y:330},
+ {a:26.9,b:29.4,w:'mat',l:['Itulah yang MEREKA','nak awak percaya…'],x:560,y:1130,tx:-250},
+ {a:29.7,b:31.6,w:'tren',l:['Oh, begitu. Mari','guna logik awak.'],x:540,y:420},
  {a:44.0,b:45.4,w:'mat',l:['Err… tapi…','tapi…'],x:330,y:870,tx:0},
- {a:45.6,b:47.0,w:'tren',l:['Name awok','sape?'],x:700,y:480,tx:60},
+ {a:45.6,b:47.0,w:'tren',l:['Nama awak','siapa?'],x:700,y:480,tx:60},
  {a:47.2,b:48.4,w:'mat',l:['M… Mat.'],x:330,y:890,tx:0},
  {a:48.6,b:49.8,w:'tren',l:['Tambah “TA”.'],x:690,y:500,tx:70},
  {a:54.6,b:56.2,w:'mat',l:['Eh… Patin ni sedap.','P… T… N…'],x:540,y:800,tx:0},
@@ -95,7 +95,7 @@ function s1(t){ // bilik pukul 3 pagi
    +`<radialGradient id="gl"><stop offset="0" stop-color="#8fe3ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fe3ff" stop-opacity="0"/></radialGradient>`+circ(540,1480,560,'url(#gl)');
   s+=mat(540,1540,1.1,t,{L:[-52,200],R:[52,200],ly:1,open:t>4.1});
   s+=g(540,1770,1.1,0,rect(-70,-120,140,210,20,'#111',st(8))+circ(0,-88,8,'#555'));
-  const full='GUYS. Aku dah jumpa.|ECRL tu sebenarnya|ISRAEL!! 😱|Buka mata. 🧵 1/97',n=Math.floor(cl((t+.9)/3.9)*full.length);
+  const full='GUYS. Saya dah jumpa.|ECRL tu sebenarnya|ISRAEL!! 😱|Buka mata. 🧵 1/97',n=Math.floor(cl((t+.9)/3.9)*full.length);
   const ln=full.slice(0,n).split('|');
   s+=g(540,560,1,0,rect(-450,-260,900,590,44,'#fff',st(12))+circ(-360,-170,50,'#c9d3dd',st(8))+path('M-392 -152L-360 -212L-328 -152Z','#8896a6')
    +`<text x="-285" y="-152" font-size="52" fill="${INK}">mat_kaji_sendiri</text>`
@@ -114,7 +114,7 @@ function s2(t){ // papan konspirasi
     const k=back(p(t,a,.3));if(!k)return;const q=out(p(t,a-.25,.35));
     s+=g(x,830,k,(x%7)-3,rect(-w/2,-120,w,240,10,'#ffe27a',st(9))+txt(0,64,c,170,'#d6303f','class="d"'));
     from.forEach(f=>{s+=path(`M${f} 262L${mix(f,x,q)} ${mix(262,730,q)}`,'none','stroke="#e2343f" stroke-width="9"')+pin(f,262)});s+=pin(x,730)});
-  if(t>12){s+=g(300,590,back(p(t,12,.3)),-5,rect(-215,-70,430,140,8,'#ffb3c7',st(8))+txt(0,-8,'E jadi I? C jadi S?',46,INK)+txt(0,46,'Takpe, janji ngam.',46,INK))}
+  if(t>12){s+=g(300,590,back(p(t,12,.3)),-5,rect(-215,-70,430,140,8,'#ffb3c7',st(8))+txt(0,-8,'E jadi I? C jadi S?',46,INK)+txt(0,46,'Tak apa, janji kena.',46,INK))}
   if(t>12.7){const k=mix(3,1,out(p(t,12.7,.18)));s+=g(735,600,k*.88,-7,rect(-270,-66,540,132,14,'#fff','stroke="#d6303f" stroke-width="12"')+txt(0,-4,'SUMBER:',42,'#d6303f','class="d"')+txt(0,50,'TRUST ME BRO',62,'#d6303f','class="d"'))}
   const wow=t>11;
   s+=mat(wow?540:230,1530,wow?1.0:.92,t,wow?{L:[-215,-150],R:[215,-150],open:t<13.4,lx:0,scared:t>14}:{L:[-140,230],R:[190,-130],lx:.8,ly:-.9});
@@ -162,7 +162,7 @@ function crab(x,y,s,t){const leg=(sx,i)=>path(`M${sx*150} ${20+i*34}L${sx*(235+i
    +`<ellipse rx="215" ry="125" fill="#ff5a4d" ${st(12)}/>`+rect(-205,-18,410,46,10,'#ffd84d',st(7))+txt(0,20,'KTM',44,INK,'class="d"')+path('M-40 62Q0 92 40 62','none',st(11)))}
 function k1(t,o){let s=rays(540,1050,'#1a9e9a','#23b3ac',t)+rect(0,1290,W,40,0,'#5a4632',st(8));for(let i=0;i<9;i++)s+=rect(i*130,1330,60,60,6,'#8a6a45',st(7));
   if(t>o+.95)s+=crab(mix(300,760,p(t,o+.95,3.2)),1120,1.05,t);
-  return s+word(t,o,[['K',1],['E'],['T',1],['A'],['M',1]],520)+patut(t,o+1.8,'Patutlah jalan slow.')}
+  return s+word(t,o,[['K',1],['E'],['T',1],['A'],['M',1]],520)+patut(t,o+1.8,'Patutlah jalan perlahan.')}
 function mertua(x,y,s,t){return g(x,y+Math.sin(t*3)*4,s,0,
    path('M-150 420L-120 40Q0 -20 120 40L150 420Z','#1f8a5b',st())+[0,1,2,3,4,5].map(i=>circ(-80+(i%3)*80,240+(i>2?100:0),17,'#ffd84d')).join('')
    +circ(0,-235,62,'#4a4358',st())+circ(0,-105,128,'#4a4358',st())+`<ellipse cx="0" cy="-80" rx="104" ry="112" fill="#d99a68" ${st()}/>`
@@ -208,7 +208,7 @@ function s7(t){ // jalan-jalan pantai timur
    +g(660,72,.8,0,path('M52 -46L104 -84L98 -24Z','#8fa3b0',st(7))+path('M-70 -20Q-50 -78 0 -74Q50 -70 72 -34L70 -20Z','#8fa3b0',st(7))+circ(-42,-44,6,INK)+path('M-80 -20Q-40 -44 0 -26Q40 -44 80 -20Z','#f2b632',st(6))+path('M-95 -20H95L60 26H-60Z','#fff',st(8)))
    +txt(180,176,'ECRL',66,'#fff','class="d"')+[60,240,640,820].map(x=>circ(x,262,38,'#4a4358',st(9))).join(''));
   const k=back(p(t,53.4,.35));
-  s+=g(540,330,k,0,big(0,0,'ECRL =',150,'#ffd84d',26)+big(0,140,'East Coast Rail Link',100,'#fff',24)+(t>54?g(0,235,back(p(t,54,.3)),0,txt(0,0,'Itu je. Sekian.',64,INK)):''));
+  s+=g(540,330,k,0,big(0,0,'ECRL =',150,'#ffd84d',26)+big(0,140,'East Coast Rail Link',100,'#fff',24)+(t>54?g(0,235,back(p(t,54,.3)),0,txt(0,0,'Itu saja. Sekian.',64,INK)):''));
   return s;
 }
 const SC=[[0,s1],[5.5,s2],[15,s3],[19.6,s4],[29.5,s5a],[31.8,t=>k1(t,31.8)],[35.8,t=>k2(t,35.8)],[39.8,t=>k3(t,39.8)],[43.8,s6],[53,s7]];
