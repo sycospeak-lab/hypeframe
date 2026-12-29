@@ -7,10 +7,13 @@ Video animasi menegak 1080x1920, 2:34. Bahagian sejarah (0:00–1:36) guna 3D Th
 | `story.js` | Cerita kartun dan dialog (`SAY`) |
 | `scene3d.js` | Kereta api 3D: hutan instanced, PBR, pantulan, bloom, volumetrik, grading. Syot dalam `SH` |
 | `audio.py` | Muzik, bunyi dan "suara" babble, semua disintesis |
+| `vo.py` | VO Bahasa Melayu (`facebook/mms-tts-zlm`, lesen CC-BY-NC 4.0: **bukan komersial**). Hasil `vo.npy`, dicampur oleh `audio.py` |
 | `render.js` | Render frame dan MP4. Boleh sambung kalau terhenti |
 
     npm install && npm run build
-    node render.js plan && python3 audio.py
+    node render.js plan
+    pip install torch transformers numpy && python3 vo.py
+    python3 audio.py
     node render.js shots 1,5,10 /folder   # semak gambar
     node render.js 24 2                   # video penuh -> ecrl.mp4
 

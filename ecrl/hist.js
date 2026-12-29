@@ -1,16 +1,16 @@
 // Bahagian sejarah: teks & angka di atas scene 3D. Sumber setiap fakta: lihat README.md
 const OFF=96,TOTAL=OFF+DUR;
 const HSAY=[ // pencerita: kepala tren kartun
- {a:.8,b:3.2,l:['Sebelum demo percaya','thread pelik-pelik…']},{a:3.4,b:5.9,l:['Dengar dulu','asal usul ambo.']},
- {a:10.6,b:13.8,l:['Masa ni ambo','lukisan jah.']},
- {a:18.6,b:21.8,l:['Yeay!','Ambo jadi!']},
- {a:23.0,b:25.4,l:['Eh eh eh…','BREEEK!']},{a:27.0,b:29.8,l:['Baru nok jale,','dah keno stop.']},
- {a:37.6,b:40.8,l:['Mahal sangat ko','ambo ni?']},
- {a:46.2,b:48.8,l:['Bayar, tapi takdok','keretapi?!']},
- {a:54.0,b:56.8,l:['Putus, pastu sambung.','Macam ex demo.']},
- {a:62.0,b:64.8,l:['Pening kepalo ambo.','Hok mano satu?']},
- {a:73.0,b:75.8,l:['Tokleh banding kos bina','dengan kos penuh!']},
- {a:92.4,b:95.6,l:['Akhirnya…','AMBO JALE!']}];
+ {a:.8,b:3.2,l:['Sebelum awok percaya','thread pelik-pelik…']},{a:3.4,b:5.9,l:['Dengor dulu','asal usul koi.']},
+ {a:10.6,b:13.8,l:['Masa ni koi','lukisan aje weh.']},
+ {a:18.6,b:21.8,l:['Yeay!','Koi jadi weh!']},
+ {a:23.0,b:25.4,l:['Eh eh eh…','BREEEK!']},{a:27.0,b:29.8,l:['Baru nok jalan,','dah kene stop weh.']},
+ {a:37.6,b:40.8,l:['Mahal bebenor ke','koi ni weh?']},
+ {a:46.2,b:48.8,l:['Bayor, tapi takde','keretapi?!']},
+ {a:54.0,b:56.8,l:['Putus, pastu sambung.','Macam ex awok.']},
+ {a:62.0,b:64.8,l:['Pening kepale koi.','Yang mane satu ni?']},
+ {a:73.0,b:75.8,l:['Jangan banding kos bina','dengan kos penuh weh!']},
+ {a:92.4,b:95.6,l:['Akhirnye…','KOI JALAN WEH!']}];
 const HX=[0,6,14,22,30,41,49,57,65,76,90];
 const pop=(t,a,d=.35)=>back(p(t,a,d));
 const head=(t,a,yr,ttl,c='#ffd84d')=>g(540,215,pop(t,a+.1),0,big(0,0,yr,120,c,24))+g(540,335,pop(t,a+.3),0,big(0,0,ttl,Math.min(86,1760/ttl.length),'#fff',20));

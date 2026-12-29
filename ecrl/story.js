@@ -20,16 +20,16 @@ const SAY=[
  {a:6.0,b:7.5,w:'mat',l:['E.C. bunyi macam…','<tspan fill="#d6303f">IS!</tspan>'],x:640,y:1190,tx:-230},
  {a:7.7,b:9.1,w:'mat',l:['R tu…','<tspan fill="#d6303f">RA!</tspan>'],x:560,y:1190,tx:-90},
  {a:9.3,b:10.7,w:'mat',l:['L tu…','<tspan fill="#d6303f">EL!</tspan>'],x:560,y:1190,tx:-90},
- {a:15.7,b:17.2,w:'tren',l:['OI! Guano','demo ni?!'],x:540,y:330},
- {a:17.4,b:19.4,w:'tren',l:['Ambo ni','KERETAPI jah!'],x:540,y:330},
+ {a:15.7,b:17.2,w:'tren',l:['WEH! Ngape','awok ni?!'],x:540,y:330},
+ {a:17.4,b:19.4,w:'tren',l:['Koi ni','KERETAPI aje!'],x:540,y:330},
  {a:26.9,b:29.4,w:'mat',l:['Itulah yang DIORANG','nak kau percaya…'],x:560,y:1130,tx:-250},
- {a:29.7,b:31.6,w:'tren',l:['Oh gitu. Meh kito','guna logik demo.'],x:540,y:420},
+ {a:29.7,b:31.6,w:'tren',l:['Oh gitu. Meh kite','guna logik awok.'],x:540,y:420},
  {a:44.0,b:45.4,w:'mat',l:['Err… tapi…','tapi…'],x:330,y:870,tx:0},
- {a:45.6,b:47.0,w:'tren',l:['Namo demo','sapo?'],x:700,y:480,tx:60},
+ {a:45.6,b:47.0,w:'tren',l:['Name awok','sape?'],x:700,y:480,tx:60},
  {a:47.2,b:48.4,w:'mat',l:['M… Mat.'],x:330,y:890,tx:0},
  {a:48.6,b:49.8,w:'tren',l:['Tambah “TA”.'],x:690,y:500,tx:70},
- {a:54.6,b:56.2,w:'mat',l:['Eh… Nasi Kerabu.','N… K…'],x:540,y:800,tx:0},
- {a:56.3,b:58.4,w:'mat',l:['NORTH KOREA?!'],x:540,y:830,tx:0},
+ {a:54.6,b:56.2,w:'mat',l:['Eh… Patin ni sedap.','P… T… N…'],x:540,y:800,tx:0},
+ {a:56.3,b:58.4,w:'mat',l:['PUTIN?!'],x:540,y:830,tx:0},
 ];
 const plain=s=>s.replace(/<[^>]+>/g,'');
 const talk=(t,w)=>{const s=SAY.find(s=>s.w==w&&t>=s.a&&t<Math.min(s.b,s.a+plain(s.l.join('')).length*.06+.2));return s?Math.abs(Math.sin(t*19)):0};
@@ -205,7 +205,7 @@ function s7(t){ // jalan-jalan pantai timur
    +path('M800 -160Q900 -130 960 40H800Z','#26375c',st(10))+circ(872,-40,30,'#fff',st(7))+circ(880,-38,12,INK)
    +`<clipPath id="w"><rect x="290" y="-170" width="460" height="260" rx="34"/></clipPath>`+rect(290,-170,460,260,34,'#ffe9b8')+`<g clip-path="url(#w)">${mat(520,96,.62,t,{noArm:1,open:t>56.3,ly:t<56?.8:0})}</g>`+rect(290,-170,460,260,34,'none',st(12))
    +rect(-40,-150,260,220,34,'#bdf0ff',st(12))
-   +g(660,72,.8,0,path('M-75 -20Q0 -90 75 -20Z','#5a86d8',st(7))+circ(-20,-42,6,'#fff')+circ(20,-34,6,'#e2343f')+path('M-95 -20H95L60 26H-60Z','#fff',st(8)))
+   +g(660,72,.8,0,path('M52 -46L104 -84L98 -24Z','#8fa3b0',st(7))+path('M-70 -20Q-50 -78 0 -74Q50 -70 72 -34L70 -20Z','#8fa3b0',st(7))+circ(-42,-44,6,INK)+path('M-80 -20Q-40 -44 0 -26Q40 -44 80 -20Z','#f2b632',st(6))+path('M-95 -20H95L60 26H-60Z','#fff',st(8)))
    +txt(180,176,'ECRL',66,'#fff','class="d"')+[60,240,640,820].map(x=>circ(x,262,38,'#4a4358',st(9))).join(''));
   const k=back(p(t,53.4,.35));
   s+=g(540,330,k,0,big(0,0,'ECRL =',150,'#ffd84d',26)+big(0,140,'East Coast Rail Link',100,'#fff',24)+(t>54?g(0,235,back(p(t,54,.3)),0,txt(0,0,'Itu je. Sekian.',64,INK)):''));

@@ -33,7 +33,10 @@ def voice(s):
         d=dur*.86;x=tt(d);f=f0*(1+.28*rng.random()-.08+(.25 if i==n-1 else 0));ph=2*np.pi*(f*x+f*.25*x*x)
         F1,F2=[(730,1100),(300,2300),(570,850),(440,1900)][rng.integers(4)];y=sum(np.sin(ph*k)*(np.exp(-((f*k-F1)/160)**2)+.6*np.exp(-((f*k-F2)/220)**2)+.05/k) for k in range(1,18))
         put(L,t,y*env(len(y),.012,.03),.17,-.1 if s['w']=='mat' else .1);t+=dur
-for s in P['hist']+P['story']:voice(s);put(L,s['a'],pop(420),.12)
+VO=np.load(D+'/vo.npy')[:N] if os.path.exists(D+'/vo.npy') else None  # tiada vo.npy -> guna babble
+for s in P['hist']+P['story']:
+    if VO is None:voice(s)
+    put(L,s['a'],pop(420),.12)
 # ---- muzik sejarah: dokumentari, 92 bpm ----
 bt=60/92;bars=int(OFF/(bt*4));prog=[(45,[57,60,64,69]),(41,[57,60,65,69]),(48,[55,60,64,67]),(43,[55,59,62,67])]
 for b in range(bars):
@@ -97,5 +100,8 @@ goofy(o+0,o+5.4,False);goofy(o+5.6,o+10.8,False);goofy(o+19.8,o+26.8);goofy(o+29
 duck=np.ones(N)
 for s in P['hist']+P['story']:duck[int(s['a']*SR):int(s['b']*SR)]=.62
 k=int(.12*SR);cs=np.cumsum(np.pad(duck,(k,k),mode='edge'));duck=((cs[2*k:]-cs[:-2*k])/(2*k))[:N]
+if VO is not None:
+    VO=np.pad(VO,(0,N-len(VO)));VO=np.tanh(hp(VO,90)*2.2)/2.2
+    e=np.abs(VO);c=np.cumsum(np.pad(e,(k,k)));e=(c[2*k:]-c[:-2*k])[:N]/(2*k);q=1-.55*np.clip(e/.04,0,1);L*=q[:,None];duck=np.minimum(duck,1.1-.75*np.clip(e/.04,0,1));L+=VO[:,None]*.95
 X=L+M*duck[:,None]*1.1;X[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))[:,None]
-X=np.tanh(X*1.9);X*=.89/np.abs(X).max();w=wave.open(D+'/audio.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((X*32767).astype('<i2').tobytes());w.close()
+X=np.tanh(X*(1.35 if VO is not None else 1.9));X*=.89/np.abs(X).max();w=wave.open(D+'/audio.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((X*32767).astype('<i2').tobytes());w.close()
