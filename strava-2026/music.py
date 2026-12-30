@@ -1,6 +1,6 @@
-# Muzik asli 120 BPM, 30s. Tiada sampel luar.
+# Muzik asli 120 BPM, 34s. Tiada sampel luar.
 import numpy as np,wave,sys
-sr=44100;N=sr*30;rng=np.random.default_rng(1);dry=np.zeros((N,2));duck=np.ones(N);wet=np.zeros((N,2))
+sr=44100;N=sr*34;rng=np.random.default_rng(1);dry=np.zeros((N,2));duck=np.ones(N);wet=np.zeros((N,2))
 def add(b,x,t,g=1,p=0):
     i=int(t*sr);x=x[:max(0,N-i)]
     b[i:i+len(x),0]+=x*g*(1-p)**.5;b[i:i+len(x),1]+=x*g*(1+p)**.5
@@ -14,8 +14,8 @@ def noise(d,k,hp=1):
     for _ in range(hp):x=np.diff(x,prepend=0)
     return x*np.exp(-tt(d)*k)
 ch=[([57,60,64,67],33),([53,57,60,64],29),([60,64,67,71],36),([55,59,62,67],31)] # Am7 F C G
-for bar in range(14):
-    T=bar*2;c,b=ch[bar%4];full=bar>=2;lift=bar>=10
+for bar in range(16):
+    T=bar*2;c,b=ch[bar%4];full=bar>=2;lift=bar>=12
     for q in range(4):
         add(dry,kick(),T+q*.5,.75);i=int((T+q*.5)*sr);n=int(.3*sr);duck[i:i+n]=np.minimum(duck[i:i+n],.35+.65*np.linspace(0,1,n)[:len(duck[i:i+n])])
         if q%2 and bar>=1:
@@ -37,11 +37,11 @@ for bar in range(14):
     if lift:
         for s,m in zip((0,.75,1.25,1.5),(c[2]+12,c[3]+12,c[1]+24,c[0]+24)):
             t=tt(.5);add(wet,(np.sin(2*np.pi*hz(m)*t)+.3*np.sin(4*np.pi*hz(m)*t))*np.exp(-t*4)*np.minimum(1,t/.004),T+s,.16)
-for T in(4,8,12,16,20,24): # whoosh ke setiap babak
+for T in(4,8,12,16,20,24,28): # whoosh ke setiap babak
     t=tt(.6);x=np.convolve(rng.standard_normal(len(t)),np.ones(12)/12,'same')*(t/.6)**3;add(wet,x,T-.6,.35)
 t=tt(2) # akord akhir
-for j,m in enumerate([48,60,64,67,72,79]):add(wet,saw(hz(m),t,5)*np.exp(-t*1.7),28,.1,(j-2.5)/4)
-add(dry,kick(),28,.8);add(dry,saw(hz(36),t,4)*np.exp(-t*2),28,.2)
+for j,m in enumerate([48,60,64,67,72,79]):add(wet,saw(hz(m),t,5)*np.exp(-t*1.7),32,.1,(j-2.5)/4)
+add(dry,kick(),32,.8);add(dry,saw(hz(36),t,4)*np.exp(-t*2),32,.2)
 ir=rng.standard_normal((int(1.2*sr),2))*np.exp(-tt(1.2)*5)[:,None];ir/=np.sqrt((ir**2).sum(0))
 n=2**21;rev=np.fft.irfft(np.fft.rfft(wet,n,0)*np.fft.rfft(ir,n,0),n,0)[:N]
 mix=dry+(wet*.8+rev*.45)*duck[:,None];mix=np.tanh(mix*1.1)
