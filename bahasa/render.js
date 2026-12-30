@@ -1,0 +1,11 @@
+// node render.js shots 1,2,3 <folder> | node render.js bg (3D, sekali) | node render.js (gabung -> bahasa.mp4)
+const {chromium}=require('playwright'),{execFileSync}=require('child_process'),fs=require('fs'),path=require('path');
+const FPS=24,SC=new Function(fs.readFileSync(__dirname+'/masa.js','utf8')+';return SC')(),N=Math.round(SC.at(-1).b*FPS),at=t=>SC.find(s=>t<s.b)||SC.at(-1);
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const open=async gl=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.error('ERR',e.message));await p.goto('file://'+__dirname+'/index.html');await p.evaluate(async gl=>{await Promise.all([document.fonts.load('20px L'),document.fonts.load('700 20px B')]);if(gl)boot()},gl);return p};
+const [,,a,x,y]=process.argv,pool=(k,gl,f)=>Promise.all([...Array(k)].map(async()=>{const p=await open(gl);await f(p)}));let n=0;
+if(a=='shots'){const p=await open(1);for(const t of x.split(',')){await p.evaluate(t=>render(t),+t);await p.screenshot({path:path.join(y,`s${t.padStart(6,'0')}.jpg`),type:'jpeg',quality:90})}}
+else if(a=='bg'){const d=__dirname+'/.bg';fs.mkdirSync(d,{recursive:true});await pool(3,1,async p=>{while(n<N){const i=n++,f=`${d}/${String(i).padStart(5,'0')}.jpg`;if(!at(i/FPS).d3||fs.existsSync(f))continue;const u=await p.evaluate(t=>{bg(t);return document.getElementById('c').toDataURL('image/jpeg',.95)},i/FPS);fs.writeFileSync(f+'.tmp',Buffer.from(u.slice(23),'base64'));fs.renameSync(f+'.tmp',f)}});console.log('bg siap')}
+else{const d=__dirname+'/.frames';fs.mkdirSync(d,{recursive:true});await pool(4,0,async p=>{while(n<N){const i=n++,s=String(i).padStart(5,'0');await p.evaluate(async([t,u])=>{if(u){const e=document.getElementById('b');e.src=u;await e.decode()}render(t)},[i/FPS,at(i/FPS).d3?`file://${__dirname}/.bg/${s}.jpg`:null]);await p.screenshot({path:`${d}/${s}.jpg`,type:'jpeg',quality:93})}});
+execFileSync('ffmpeg',['-y','-loglevel','error','-framerate',FPS,'-i',d+'/%05d.jpg','-i',__dirname+'/audio.wav','-c:v','libx264','-crf','20','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',__dirname+'/bahasa.mp4'],{stdio:'inherit'});console.log('siap',N)}
+await b.close()})();

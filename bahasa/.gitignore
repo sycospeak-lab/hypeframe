@@ -1,0 +1,8 @@
+node_modules/
+.bg/
+.frames/
+*.bundle.js
+vo.npy
+audio.wav
+__pycache__/
+*.mp4
