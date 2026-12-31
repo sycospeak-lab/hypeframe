@@ -1,0 +1,21 @@
+[
+ {"t":[0,2],   "ms":["Mula workout","tahun 2026."],"en":["Started this","workout in 2026."],"size":150},
+ {"t":[2,4],   "ms":["Habis","tahun 2027."],"en":["Finished it","in 2027."],"size":150,"hi":1},
+ {"t":[4,6],   "ms":["23:56","31 Disember 2026"],"en":["23:56","31 December 2026"],"kind":"clock"},
+ {"t":[6,7.5], "ms":["Front squat"],"en":["Front squat"]},
+ {"t":[7.5,9], "ms":["Squat clean"],"en":["Squat clean"]},
+ {"t":[9,10],  "ms":["23:59:57"],"en":["23:59:57"],"kind":"count"},
+ {"t":[10,11], "ms":["23:59:58"],"en":["23:59:58"],"kind":"count"},
+ {"t":[11,12], "ms":["23:59:59"],"en":["23:59:59"],"kind":"count"},
+ {"t":[12,13], "ms":["00:00:00"],"en":["00:00:00"],"kind":"count","hi":0},
+ {"t":[13,16], "ms":["Rep pertama","2027."],"en":["First rep","of 2027."],"size":170,"hi":1},
+ {"t":[16,18], "ms":["Around the body"],"en":["Around the body"]},
+ {"t":[18,20], "ms":["High pull"],"en":["High pull"]},
+ {"t":[20,22], "ms":["Pullover"],"en":["Pullover"]},
+ {"t":[22,24], "ms":["Rehat jap","atas buaian"],"en":["Quick rest","in the hammock"],"kind":"clock"},
+ {"t":[24,26], "ms":["Halo"],"en":["Halo"]},
+ {"t":[26,30], "ms":["Lunge + swing"],"en":["Lunge + swing"]},
+ {"t":[30,33], "ms":["20 minit","147 kcal","154 bpm"],"en":["20 min","147 kcal","154 bpm"],"kind":"stats"},
+ {"t":[33,34.2],"ms":["Azam 2027?"],"en":["2027 resolution?"],"size":150},
+ {"t":[34.2,36],"ms":["Dah start."],"en":["Already started."],"size":170,"sizeEn":145,"hi":0}
+]
